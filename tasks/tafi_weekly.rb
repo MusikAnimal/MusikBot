@@ -103,7 +103,7 @@ module TAFIWeekly
   def self.tag_new_tafi(throttle = 0)
     old_content = @mb.get_page_props(new_tafi, rvsection: 0)
     return nil unless old_content
-    new_content = "{{AFI}}\n" + old_content
+    new_content = "{{Current article for improvement banner}}\n" + old_content
 
     @mb.edit(new_tafi,
       summary: "Tagging as the current [[Wikipedia:Articles for improvement|article for improvement]]",
@@ -135,7 +135,7 @@ module TAFIWeekly
 
     if old_content.length != new_content.length
       @mb.edit(old_tafi,
-        summary: "Removing {{AFI}}, [[Wikipedia:Articles for improvement|article for improvement]] period has concluded",
+        summary: "Removing {{[[tm:Current article for improvement banner|Current article for improvement banner]]}}, [[Wikipedia:Articles for improvement|article for improvement]] period has concluded",
         content: new_content,
         section: 0,
         conflicts: true
