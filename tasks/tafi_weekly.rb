@@ -180,8 +180,7 @@ module TAFIWeekly
   def self.message_project_members
     spamlist = "Wikipedia:Articles for improvement/Members/Notifications"
     subject = "This week's [[Wikipedia:Articles for improvement|article for improvement]] (week #{@mb.today.cweek}, #{@mb.today.cwyear})"
-    sig = "<span style=\"font-family:sans-serif\"><b>[[User:MusikBot|<span style=\"color:black; font-style:italic\">MusikBot</span>]] " \
-      "<sup>[[User talk:MusikAnimal|<span style=\"color:green\">talk</span>]]</sup></b></span>"
+    sig = "<span style=\"font-family:sans-serif\"><b>[[User:MusikBot|<span class=\"skin-invert\" style=\"color:black; font-style:italic\">MusikBot</span>]] <sup>[[User talk:MusikAnimal|<span style=\"color:green\">talk</span>]]</sup></b></span>"
     message = "{{subst:AFI weekly selection notice|1=#{sig} ~~~~~ using ~~~ on behalf of WikiProject AFI}}"
     @mb.gateway.mass_message(spamlist, subject, message)
   end
