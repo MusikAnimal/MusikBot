@@ -750,8 +750,8 @@ module PermClerk
 
     if @errors.keys.any?
       num_errors = @errors.values.flatten.length
-      content = '{{hidden|style=display:inline-block;background:transparent|headerstyle=padding-right:3.5em|header=' \
-        "<span style='color:red;font-weight:bold'>#{num_errors} error#{'s' if num_errors > 1} as of ~~~~~</span>|content="
+      content = '{{hidden|style=display:inline-block|headerstyle=padding-right:3.5em|header=' \
+        "<span style='color:var(--color-error, red); font-weight:bold'>#{num_errors} error#{'s' if num_errors > 1} as of ~~~~~</span>|content="
       @errors.keys.each do |permission_group|
         content += "\n;[[Wikipedia:Requests for permissions/#{permission_group}|#{permission_group}]]\n"
         @errors[permission_group].each do |error|
@@ -761,7 +761,7 @@ module PermClerk
       end
       content += '}}'
     else
-      content = "<span style='color:green; font-weight:bold'>No errors!</span> Report generated at ~~~~~"
+      content = "<span style='color:var(--color-success, green); font-weight:bold'>No errors!</span> Report generated at ~~~~~"
     end
 
     run_status['report'] = @mb.now.to_s
@@ -803,7 +803,7 @@ module PermClerk
       @errors[@permission] = @errors[@permission].to_a << {
         group: 'formatting',
         message: "Unable to process page! A request heading is not on its own line:\n*:" \
-          "<code style='color:red'><nowiki>#{split_key_match[0]}</nowiki></code><code><nowiki>#{SPLIT_KEY}#{split_key_match[1]}</nowiki></code>"
+          "<code style='color:var(--color-error, red)'><nowiki>#{split_key_match[0]}</nowiki></code><code><nowiki>#{SPLIT_KEY}#{split_key_match[1]}</nowiki></code>"
       }
       ret = false
     end
