@@ -58,21 +58,21 @@ GEM
       mime-types-data (~> 3.2025, >= 3.2025.0507)
     mime-types-data (3.2026.1216)
     mini_mime (1.1.5)
-    mini_portile2 (2.8.0)
+    mini_portile2 (2.8.9)
     money (6.16.0)
       i18n (>= 0.6.4, <= 2)
     multi_xml (0.9.1)
       bigdecimal (>= 3.1, < 5)
     mysql2 (0.5.4)
     netrc (0.11.0)
-    nokogiri (1.13.9)
-      mini_portile2 (~> 2.8.0)
+    nokogiri (1.19.5)
+      mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
     pry (0.14.1)
       coderay (~> 1.1)
       method_source (~> 1.0)
     public_suffix (4.0.7)
-    racc (1.6.0)
+    racc (1.8.1)
     redis (4.6.0)
     rest-client (2.1.0)
       http-accept (>= 1.7.0, < 2.0)
@@ -97,7 +97,7 @@ DEPENDENCIES
   i18n (= 0.7.0)
   mediawiki-gateway!
   mysql2
-  nokogiri (~> 1.13.9)
+  nokogiri (~> 1.19.5)
   pry
   redis
   unicode
