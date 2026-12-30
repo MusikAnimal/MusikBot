@@ -88,10 +88,10 @@ module TAFIDaily
         unapproved_entires_count += 1
         text.gsub!(section, '')
         archive_entries << section.chomp('') + "\n\n{{unapproved}} (automated closure) No further input after #{@mb.config[:config][:auto_unapprove_offset]} days ~~~~"
-      elsif was_approved
+      elsif was_approved && should_archive
         approved_entries << "# {{icon|#{assessment || 'unknown'}}} [[#{article}]]"
         text.gsub!(section, '')
-        archive_entries << section if should_archive
+        archive_entries << section
       elsif entry =~ /{{\s*(not\s*approved|unapproved)\s*}}/i && should_archive
         unapproved_entires_count += 1
         text.gsub!(section, '')
