@@ -168,7 +168,7 @@ module TAFIDaily
   end
 
   def self.archive_page_name
-    "Wikipedia:Articles for improvement/Archives/#{@mb.today.year}/#{@mb.today.month}"
+    "Wikipedia:Articles for improvement/Archive/#{@mb.today.year}/#{@mb.today.month}"
   end
 end
 
